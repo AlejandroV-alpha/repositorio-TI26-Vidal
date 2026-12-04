@@ -1,136 +1,119 @@
-﻿# Deteccion de Anomalias en Redes Informaticas
+# Detección de anomalías en redes informáticas
 
-Proyecto academico de Machine Learning desarrollado para la asignatura LI22 - Proyecto ML + Exposicion de la Universidad del Valle (UNIVALLE).
+Proyecto académico de Machine Learning desarrollado para la asignatura **LI22 - Proyecto ML + Exposición** de la Universidad del Valle (UNIVALLE), correspondiente al escenario número 12.
 
-## Informacion del Proyecto
+## Información del proyecto
 
-| Campo | Descripcion |
+| Campo | Descripción |
 |---|---|
-| Universidad | Universidad del Valle |
-| Asignatura | LI22 - Proyecto ML + Exposicion |
+| Universidad | Universidad del Valle (UNIVALLE) |
+| Asignatura | LI22 - Proyecto ML + Exposición |
 | Estudiante | Alejandro Vidal |
-| Escenario | N. 12 |
-| Problema | Deteccion de anomalias en redes informaticas |
-| Dataset | TON_IoT Network Dataset |
+| Escenario | N.º 12 |
+| Problema | Detección de anomalías en redes informáticas |
+| Conjunto de datos | TON_IoT Network Dataset |
 | Estado | En desarrollo |
 
-## Descripcion
+## Descripción
 
-El proyecto tiene como finalidad aplicar tres enfoques de Machine Learning para abordar la deteccion de anomalias en redes informaticas.
+El proyecto busca aplicar tres enfoques de aprendizaje automático para analizar el tráfico de una red informática. Se estudiarán las conexiones para distinguir el tráfico normal del malicioso, identificar grupos de comportamiento y simular decisiones de respuesta ante posibles incidentes de seguridad.
 
-Se analizaran registros de trafico de red para identificar conexiones normales y sospechosas, descubrir agrupaciones de comportamiento y simular decisiones de respuesta ante posibles incidentes de seguridad.
-
-El desarrollo integra aprendizaje supervisado, aprendizaje no supervisado y aprendizaje por refuerzo, siguiendo los algoritmos establecidos para el escenario N. 12 de la guia academica LI22.
+El trabajo integra aprendizaje supervisado, aprendizaje no supervisado y una simulación basada en el método de Monte Carlo, de acuerdo con los algoritmos establecidos para el escenario n.º 12 de la guía académica.
 
 ## Objetivos
 
 ### Objetivo general
 
-Aplicar tecnicas de Machine Learning para analizar el trafico de redes informaticas, identificar posibles conexiones anomalas y evaluar estrategias simuladas de respuesta ante incidentes.
+Aplicar técnicas de aprendizaje automático para analizar el tráfico de redes informáticas, identificar posibles conexiones anómalas y evaluar estrategias simuladas de respuesta ante incidentes.
 
-### Objetivos especificos
+### Objetivos específicos
 
-- Analizar las caracteristicas y los patrones del trafico de red mediante tecnicas de analisis exploratorio.
-- Preparar los datos mediante procedimientos de limpieza, codificacion y escalado.
-- Clasificar conexiones normales y sospechosas mediante regresion logistica.
-- Agrupar conexiones segun sus caracteristicas de trafico mediante K-Means.
-- Identificar posibles registros anomalos a partir de los perfiles de agrupacion.
-- Construir un entorno simulado de respuesta a incidentes utilizando Monte Carlo.
-- Evaluar e interpretar los resultados de los tres enfoques.
+- Analizar las características y los patrones del tráfico de red mediante un análisis exploratorio.
+- Limpiar y preparar los datos mediante selección de variables, codificación y escalado.
+- Clasificar conexiones normales y maliciosas mediante regresión logística.
+- Agrupar conexiones según sus características de tráfico mediante K-Means.
+- Examinar los grupos y las conexiones que presentan comportamientos diferentes.
+- Construir un entorno simulado de respuesta a incidentes utilizando el método de Monte Carlo.
+- Evaluar e interpretar los resultados y las limitaciones de cada enfoque.
 
-## Dataset
+## Conjunto de datos
 
 ### TON_IoT Network Dataset
 
-Se utilizara el conjunto de datos TON_IoT Network, publicado en Kaggle por Arnob Bhowmik y desarrollado originalmente en el entorno de investigacion de UNSW Canberra.
+Se utiliza la versión publicada en Kaggle por Arnob Bhowmik. El conjunto forma parte del proyecto de investigación TON_IoT desarrollado por UNSW Canberra.
 
-**Archivo:** `train_test_network.csv`
+**Archivo original:** `train_test_network.csv`
 
-| Caracteristica | Valor |
+| Característica | Valor |
 |---|---:|
-| Registros | 211.043 |
-| Columnas | 44 |
+| Registros originales | 211.043 |
+| Columnas originales | 44 |
 | Formato | CSV |
-| Tamano | 29.902.775 bytes |
+| Tamaño | 29.902.775 bytes |
 | Variable objetivo | `label` |
-| Variable de categoria | `type` |
+| Categoría del tráfico | `type` |
 
-El conjunto contiene registros de trafico normal y malicioso, con caracteristicas relacionadas con protocolos, servicios, estados de conexion, puertos, duracion, bytes y paquetes.
+El conjunto contiene registros de tráfico normal y malicioso, con variables relacionadas con protocolos, servicios, estados de conexión, puertos, duración, bytes y paquetes.
+
+### Resultado del preprocesamiento actual
+
+Después de eliminar 20.569 registros duplicados, se conservaron 190.474 registros. La separación estratificada por grupos generó 152.384 registros para entrenamiento y 38.090 para prueba. Se seleccionaron 13 variables predictoras y, tras las transformaciones, se obtuvieron 106 características.
 
 ### Fuentes
 
-- Kaggle: https://www.kaggle.com/datasets/arnobbhowmik/ton-iot-network-dataset
-- UNSW Canberra: https://research.unsw.edu.au/projects/toniot-datasets
+- [Conjunto de datos en Kaggle](https://www.kaggle.com/datasets/arnobbhowmik/ton-iot-network-dataset)
+- [Proyecto TON_IoT de UNSW Canberra](https://research.unsw.edu.au/projects/toniot-datasets)
 
-La descripcion de la procedencia, integridad y atribucion del archivo se encuentra en `docs/DATASET.md`.
+La procedencia, la integridad del archivo y las indicaciones de atribución se documentan en [`docs/DATASET.md`](docs/DATASET.md).
 
-## Enfoques de Machine Learning
+El archivo original se conserva sin modificaciones en `data/raw/`. Los datos derivados se guardan por separado en `data/processed/`.
 
-### 1. Aprendizaje supervisado - Regresion Logistica
+## Enfoques de aprendizaje automático
 
-Se utilizara regresion logistica para clasificar las conexiones de red en dos categorias:
+### 1. Aprendizaje supervisado: regresión logística
 
-- Normal.
-- Sospechosa o maliciosa.
+Se utilizará para clasificar las conexiones en dos clases:
 
-Se utilizaran caracteristicas del trafico, como protocolos, puertos, duracion y volumen de datos, junto con los registros historicos etiquetados.
+- `0`: tráfico normal.
+- `1`: tráfico malicioso.
 
-La evaluacion contemplara:
+La evaluación considerará la matriz de confusión, exactitud (*accuracy*), precisión (*precision*), sensibilidad (*recall*), F1-score y ROC-AUC, cuando corresponda.
 
-- Matriz de confusion.
-- Accuracy.
-- Precision.
-- Recall.
-- F1-score.
-- ROC-AUC, cuando corresponda.
+### 2. Aprendizaje no supervisado: K-Means
 
-### 2. Aprendizaje no supervisado - K-Means
+Se aplicará para agrupar conexiones según sus características de tráfico, sin utilizar las etiquetas durante el entrenamiento. Se estudiarán los grupos, sus centroides y las distancias de las conexiones para identificar posibles comportamientos anómalos.
 
-Se aplicara K-Means para agrupar conexiones segun sus caracteristicas de trafico, sin utilizar las etiquetas durante el entrenamiento.
+La evaluación considerará el método del codo, el coeficiente de silueta (*Silhouette Score*), el tamaño de los grupos y su interpretación frente a las etiquetas reales.
 
-Se analizaran los perfiles de los grupos y las conexiones alejadas de sus centroides para identificar posibles comportamientos anomalos.
+### 3. Aprendizaje por refuerzo: Monte Carlo
 
-La evaluacion contemplara:
+Se construirá un entorno simulado de respuesta ante incidentes de red. El agente podrá elegir entre tres acciones:
 
-- Seleccion justificada del numero de grupos.
-- Metodo del codo.
-- Silhouette Score.
-- Distribucion y tamanos de los grupos.
-- Perfilamiento de los centroides.
-- Analisis de distancias y posibles anomalias.
+- Permitir una conexión.
+- Monitorear una conexión.
+- Bloquear una conexión.
 
-Las etiquetas reales se reservaran para la interpretacion posterior de los resultados.
+Se definirán los estados, las acciones, las recompensas, las penalizaciones y las condiciones de terminación. Se analizará la evolución de las recompensas y el comportamiento del agente.
 
-### 3. Aprendizaje por refuerzo - Monte Carlo
+## Tecnologías y herramientas
 
-Se construira un entorno interactivo simulado relacionado con la respuesta ante incidentes de red.
-
-El agente debera seleccionar una de las siguientes acciones:
-
-- Permitir una conexion.
-- Monitorear una conexion.
-- Bloquear una conexion.
-
-Se definiran los estados, las acciones, las recompensas y penalizaciones, las condiciones de terminacion y los episodios de entrenamiento.
-
-Se analizara la evolucion de la recompensa acumulada y el comportamiento aprendido por el agente.
-
-## Tecnologias
-
-| Tecnologia | Utilidad |
+| Tecnología | Utilidad |
 |---|---|
-| Python 3.14 | Lenguaje de programacion |
-| NumPy | Operaciones matematicas |
-| Pandas | Manipulacion y analisis de datos |
-| Scikit-learn | Modelos y evaluacion |
-| Matplotlib | Visualizacion |
-| Seaborn | Analisis grafico |
+| Python 3.14 | Lenguaje de programación |
+| NumPy | Operaciones numéricas |
+| Pandas | Manipulación y análisis de datos |
+| Scikit-learn | Preparación, modelos y evaluación |
+| Matplotlib | Gráficos y visualizaciones |
+| Seaborn | Visualizaciones estadísticas |
+| SciPy | Manejo de matrices dispersas |
+| Joblib | Guardado y carga del preprocesador |
 | JupyterLab | Desarrollo de notebooks |
-| IPykernel | Ejecucion de notebooks |
-| Git | Control de versiones |
-| GitHub | Repositorio del proyecto |
+| IPykernel | Ejecución de notebooks |
+| Git y GitHub | Control de versiones y alojamiento del repositorio |
 
-## Estructura del Repositorio
+Las versiones de las dependencias se encuentran fijadas en [`requirements.txt`](requirements.txt).
+
+## Estructura del repositorio
 
 ```text
 repositorio-TI26-Vidal/
@@ -142,6 +125,14 @@ repositorio-TI26-Vidal/
 |   |   |-- train_test_network.csv
 |   |
 |   |-- processed/
+|       |-- X_train.npz
+|       |-- X_test.npz
+|       |-- y_train.csv
+|       |-- y_test.csv
+|       |-- type_train.csv
+|       |-- type_test.csv
+|       |-- feature_names.csv
+|       |-- preprocessor.joblib
 |
 |-- notebooks/
 |   |-- 01_EDA.ipynb
@@ -159,88 +150,70 @@ repositorio-TI26-Vidal/
 |-- .gitignore
 ```
 
-## Instalacion y Configuracion
+## Preparación del entorno
 
 ### Requisitos
 
 - Python 3.14.
 - Git.
-- JupyterLab o Visual Studio Code con la extension Jupyter.
 
 ### 1. Clonar el repositorio
 
-```bash
+```powershell
 git clone https://github.com/AlejandroV-alpha/repositorio-TI26-Vidal.git
 cd repositorio-TI26-Vidal
+git switch dev
 ```
 
-### 2. Crear el entorno virtual
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activar el entorno virtual
-
-En Windows PowerShell:
+### 2. Crear y activar el entorno virtual
 
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Instalar dependencias
+### 3. Instalar las dependencias
 
-```bash
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-### 5. Registrar el kernel de Jupyter
+### 4. Registrar el kernel de Jupyter
 
-```bash
+```powershell
 python -m ipykernel install --user --name ti26-ton-iot --display-name "Python (TI26 - TON_IoT)"
 ```
 
-### 6. Iniciar JupyterLab
+### 5. Iniciar JupyterLab
 
-```bash
+```powershell
 jupyter lab
 ```
 
-Seleccionar el kernel `Python (TI26 - TON_IoT)` para ejecutar los notebooks.
+Al abrir los notebooks, seleccionar el kernel `Python (TI26 - TON_IoT)`.
 
-## Orden de Ejecucion
+## Orden de ejecución de los notebooks
 
-Los notebooks se desarrollaran y ejecutaran en el siguiente orden:
-
-| Orden | Notebook | Descripcion |
-|---|---|---|
-| 01 | `01_EDA.ipynb` | Analisis exploratorio de datos |
-| 02 | `02_preprocessing.ipynb` | Limpieza y preparacion de datos |
-| 03 | `03_supervised_model.ipynb` | Regresion logistica |
+| Orden | Notebook | Contenido |
+|---:|---|---|
+| 01 | `01_EDA.ipynb` | Análisis exploratorio de los datos |
+| 02 | `02_preprocessing.ipynb` | Limpieza y preparación de los datos |
+| 03 | `03_supervised_model.ipynb` | Regresión logística |
 | 04 | `04_unsupervised_model.ipynb` | K-Means |
 | 05 | `05_reinforcement_learning.ipynb` | Entorno simulado y Monte Carlo |
-| 06 | `06_model_comparison.ipynb` | Comparacion e interpretacion |
+| 06 | `06_model_comparison.ipynb` | Comparación e interpretación de resultados |
 
-## Documentacion Academica
+Los notebooks se desarrollarán en el orden indicado. Los resultados y conclusiones se incorporarán a medida que se complete cada etapa.
 
-Los entregables finales seran:
+## Estado del proyecto
 
-- `docs/informe_final.pdf`: informe tecnico y academico del proyecto.
-- `docs/presentacion.pdf`: material de exposicion y defensa.
+El análisis exploratorio y el preprocesamiento inicial se encuentran desarrollados. Los modelos de aprendizaje automático, su evaluación comparativa, el informe final y la presentación están pendientes de implementación.
 
-La documentacion incluira los fundamentos teoricos y matematicos, el procedimiento de implementacion, las metricas, las visualizaciones, el analisis de resultados, las limitaciones y las referencias bibliograficas.
+## Documentación y atribución
 
-## Referencias y Atribucion
-
-- TON_IoT Network Dataset - UNSW Canberra.
-- Publicacion del dataset en Kaggle por Arnob Bhowmik.
-- Publicaciones cientificas asociadas a TON_IoT.
-- Bibliografia academica de los algoritmos de Machine Learning.
-
-Se respetaran las condiciones de uso y atribucion establecidas por las fuentes originales.
+Se conservará la procedencia del conjunto de datos y se respetarán las condiciones de uso y atribución indicadas por sus fuentes. Las referencias académicas correspondientes se incorporarán al informe final.
 
 ---
 
-Proyecto academico desarrollado por Alejandro Vidal.
-
+Proyecto académico desarrollado por Alejandro Vidal.
 Universidad del Valle - LI22.
